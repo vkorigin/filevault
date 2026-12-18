@@ -1,6 +1,6 @@
 # FileVault
 
-FileVault is a modern file uploading application with versions for both AWS S3 and Azure Blob Storage. It features a clean interface with light/dark mode toggle and file management capabilities.
+FileVault is a modern file uploading application with versions for AWS S3, Azure Blob Storage and Google Cloud Storage. It features a clean interface with light/dark mode toggle and file management capabilities.
 
 ## Application Screenshots
 
@@ -40,7 +40,7 @@ This screen shows the light mode when you slide the toggle switch.
 
 ## Features
 
-- Upload files to cloud storage (AWS S3 or Azure Blob Storage).
+- Upload files to cloud storage (AWS S3, Azure Blob Storage or Google Cloud Storage).
 - Save and retrieve file metadata.
 - Delete files directly from the table.
 - Light/Dark mode toggle.
@@ -48,9 +48,9 @@ This screen shows the light mode when you slide the toggle switch.
 ## Prerequisites
 
 - Node.js
-- AWS or Azure account with appropriate storage setup
-- AWS S3 bucket or Azure Storage Account and Container
-- Appropriate credentials for AWS or Azure
+- AWS, Azure or Google Cloud account with appropriate storage setup
+- AWS S3 bucket, Azure Storage Account and Container, or Google Cloud Storage bucket
+- Appropriate credentials for your chosen cloud
 
 ## Getting Started
 
@@ -77,7 +77,18 @@ filevault/
 │   │   ├── index.js
 │   │   ├── package.json
 │   │   └── package-lock.json
-│   ├── azure-blob/
+│   ├── azure-sa/
+│   │   ├── public/
+│   │   │   ├── app.js
+│   │   │   ├── index.html
+│   │   │   └── styles.css
+│   │   ├── uploads/
+│   │   ├── filesData.json
+│   │   ├── .env.example
+│   │   ├── index.js
+│   │   ├── package.json
+│   │   └── package-lock.json
+│   ├── gcp-storage/
 │   │   ├── public/
 │   │   │   ├── app.js
 │   │   │   ├── index.html
@@ -124,7 +135,7 @@ npm install express multer dotenv @aws-sdk/client-s3 @aws-sdk/lib-storage
 
 ### Configuration
 
-Navigate to the `src/azure-blob` directory and create a `.env` file based on the `.env.example`:
+Navigate to the `src/azure-sa` directory and create a `.env` file based on the `.env.example`:
 
 ```
 AZURE_STORAGE_ACCOUNT_NAME=your-storage-account-name
@@ -136,8 +147,30 @@ PORT=3000
 ### Install Dependencies
 
 ```
-cd src/azure-blob
+cd src/azure-sa
 npm install express multer dotenv @azure/storage-blob
+```
+
+## Setup for Google Cloud Storage
+
+### Configuration
+
+Navigate to the `src/gcp-storage` directory and create a `.env` file based on the `.env.example`:
+
+```
+GCP_PROJECT_ID=your-gcp-project-id
+GOOGLE_APPLICATION_CREDENTIALS=./service-account-key.json
+GCS_BUCKET_NAME=your-bucket-name
+PORT=3000
+```
+
+The service account needs permission to create and delete objects in the bucket (e.g. Storage Object Admin). If `GOOGLE_APPLICATION_CREDENTIALS` is left blank, Application Default Credentials (`gcloud auth application-default login`) are used.
+
+### Install Dependencies
+
+```
+cd src/gcp-storage
+npm install express multer dotenv @google-cloud/storage
 ```
 
 ## Running and Accessing the Application
@@ -151,7 +184,7 @@ Open your browser and navigate to `http://localhost:3000`.
 ## Technologies Used
 
 - Node.js
-- AWS S3 or Azure Storage Accounts
+- AWS S3, Azure Storage Accounts or Google Cloud Storage
 - HTML, CSS, JavaScript
 
 ## To-Do

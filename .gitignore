@@ -29,3 +29,6 @@ Thumbs.db
 
 # Uploads
 **/uploads/
+
+# GCP service account keys
+**/service-account*.json
